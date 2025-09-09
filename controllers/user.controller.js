@@ -1,5 +1,13 @@
 import { bcrypt } from "bcrypt";
 import { User } from "../models/user.model";
+import jwt from "jsonwebtoken"
+
+function generateToken(params = {}) {
+  return jwt.sign({ params }, "5f7d3c8a2b1e4d9f7c6a3e8b2d5f0a1c7e4f9d2b1c8a3e7f6d9c5a2b1e8f3d7",{
+    expiresIn: "1m"
+  });
+};
+
 
 exports.getUsers = async (req, res) => {
   try {
@@ -56,7 +64,7 @@ exports.deleteUser = async (req, res) => {
     }
     res.send("Usuário deletado com sucesso!");
   } catch (error) {
-    res.status(500).send({ message: error.message });
+    res.status(400).send({ message: error.message });
   }
 };
 
@@ -72,6 +80,11 @@ exports.login = async (req, res) => {
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
       return res.status(400).send("Credenciais inválidas!");
-    
-   
+    } 
+    return res.send({data: user, token: generateToken({id: user._id}) })
+
+  }catch(error) {
+    return(res.status(400).send({ message: error.message }))
+
+  }   
 }

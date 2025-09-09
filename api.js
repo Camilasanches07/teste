@@ -1,8 +1,7 @@
-const express = require('express') //Express oferece um "combo" de funcionalidades
-const mongoose = require('mongoose')
-const bcrypt = require('bcrypt')
-
-const db = require("./config/db") //importar conexão
+import express from "express"
+import moongose from "mongoose"
+import bcrypt from "bcrypt"
+import db from "./config/db"
 
 
 db.on("connected", function () { //"on" efento de ficar ouvindo
