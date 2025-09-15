@@ -1,6 +1,6 @@
-import userRouter from '../routes/user.router';
+import userRouter from '../routes/user.router.js';
 
-module.exports = (app) => {
+export default function routes(app){
     app.use("/api/users", userRouter);
     app.get("/", function(req, res){
         res.set('content-type', 'text/html');

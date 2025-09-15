@@ -1,7 +1,8 @@
 import express from "express"
 import moongose from "mongoose"
 import bcrypt from "bcrypt"
-import db from "./config/db"
+import db from "./config/db.js"
+import routes from './config/routes.js'
 
 
 db.on("connected", function () { //"on" efento de ficar ouvindo
@@ -20,7 +21,6 @@ const app = express() //Função "listen" usada para rodar o servidor. Espera 2 
 
 app.use(express.json())
 
-const routes = require('./config/routes')
 routes(app)
 
 app.listen(3000, () => {

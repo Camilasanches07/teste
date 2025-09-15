@@ -1,24 +1,27 @@
-import { bcrypt } from "bcrypt";
-import { User } from "../models/user.model";
-import jwt from "jsonwebtoken"
+import bcrypt from "bcrypt"; // não precisa das chaves
+import User from "../models/user.model.js"; // lembre da extensão .js no ESM
+import jwt from "jsonwebtoken";
 
 function generateToken(params = {}) {
-  return jwt.sign({ params }, "5f7d3c8a2b1e4d9f7c6a3e8b2d5f0a1c7e4f9d2b1c8a3e7f6d9c5a2b1e8f3d7",{
-    expiresIn: "1m"
-  });
-};
+  return jwt.sign(
+    { params },    
+    { 
+      expiresIn: "1m",
+      algorithm: "HS256"
+     }
+  );
+}
 
-
-exports.getUsers = async (req, res) => {
+export async function getUsers(req, res) {
   try {
     const data = await User.find({});
     res.send(data);
   } catch (error) {
     res.status(500).send({ message: error.message });
   }
-};
+}
 
-exports.getUser = async (req, res) => {
+export async function getUser(req, res) {
   try {
     const id = req.params.id;
     const data = await User.findOne({ _id: id });
@@ -29,20 +32,20 @@ exports.getUser = async (req, res) => {
   } catch (error) {
     res.status(500).send({ message: error.message });
   }
-};
+}
 
-exports.createUser = async (req, res) => {
+export async function createUser(req, res) {
   try {
     const data = req.body;
-    data.password = await bcrypt.hashSync(data.password, 10);
+    data.password = await bcrypt.hash(data.password, 10);
     const userCreated = await User.create(data);
     res.send({ data: userCreated });
   } catch (error) {
     res.status(400).send({ message: error.message });
   }
-};
+}
 
-exports.updateUser = async (req, res) => {
+export async function updateUser(req, res) {
   try {
     const id = req.params.id;
     const data = await User.findByIdAndUpdate(id, req.body, { new: true });
@@ -53,9 +56,9 @@ exports.updateUser = async (req, res) => {
   } catch (error) {
     res.status(500).send({ message: error.message });
   }
-};
+}
 
-exports.deleteUser = async (req, res) => {
+export async function deleteUser(req, res) {
   try {
     const id = req.params.id;
     const data = await User.findByIdAndDelete(id);
@@ -66,12 +69,12 @@ exports.deleteUser = async (req, res) => {
   } catch (error) {
     res.status(400).send({ message: error.message });
   }
-};
+}
 
-exports.login = async (req, res) => {
+export async function login(req, res) {
   try {
     const { email, password } = req.body;
-    
+
     const user = await User.findOne({ email });
     if (!user) {
       return res.status(400).send("Credenciais inválidas!");
@@ -80,11 +83,13 @@ exports.login = async (req, res) => {
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
       return res.status(400).send("Credenciais inválidas!");
-    } 
-    return res.send({data: user, token: generateToken({id: user._id}) })
+    }
 
-  }catch(error) {
-    return(res.status(400).send({ message: error.message }))
-
-  }   
+    return res.send({
+      data: user,
+      token: generateToken({ id: user._id }),
+    });
+  } catch (error) {
+    return res.status(400).send({ message: error.message });
+  }
 }

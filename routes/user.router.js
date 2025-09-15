@@ -1,21 +1,21 @@
 import express from "express"
+import { getUser, getUsers, updateUser, deleteUser,createUser,login} from '../controllers/user.controller.js'
 
 const router = express.Router();
 //const authMiddleware = require('../middleware/auth');
-const userController = require('../controllers/user.controller');
 
-router.get('/', userController.getUsers);
+router.get('/', getUsers);
 
-router.get('/:id', userController.getUser);
+router.get('/:id', getUser);
 
-router.post('/', userController.createUser);
+router.post('/', createUser);
 
 //router.post('/logout', userController.logout);
 
-router.put('/:id', userController.updateUser);
+router.put('/:id', updateUser);
 
-router.delete('/:id', userController.deleteUser);
+router.delete('/:id', deleteUser);
 
-router.post('/login', userController.login);
+router.post('/login', login);
 
-module.exports = router;
+export default router; 

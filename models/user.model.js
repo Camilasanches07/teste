@@ -3,8 +3,6 @@ import { Schema } from 'mongoose';
 import bcrypt from "bcrypt"
 
 
-
-
 const UserSchema = new Schema({
     name: {
         type: String,
@@ -41,4 +39,4 @@ const UserSchema = new Schema({
 
 const User = mongoose.model('User', UserSchema);
 
-module.exports = User;
+export default User;
