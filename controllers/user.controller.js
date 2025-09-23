@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 
 function generateToken(params = {}) {
   return jwt.sign(
-    { params },    
+    { params }, "61abc7f5e770fa83aa7a4648aeb727efed6372fc6c98e91e27af8a99f270cd71",    
     { 
       expiresIn: "1m",
       algorithm: "HS256"

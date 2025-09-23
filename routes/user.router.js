@@ -14,7 +14,10 @@ router.post('/', createUser);
 
 router.put('/:id', updateUser);
 
-router.delete('/:id', deleteUser);
+router.delete('/:id', function(req, res, next){ //next vai dar continuidade para a próx função
+console.log(req.headers)
+next()
+}, deleteUser);
 
 router.post('/login', login);
 
